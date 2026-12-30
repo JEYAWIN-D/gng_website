@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Production build
+dist/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# TypeScript build cache
+*.tsbuildinfo
+
+# Uploaded enquiry temp files
+server/uploads/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
