@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { SeoHead } from '@/components/SeoHead';
 import { Breadcrumbs } from '@/components/Breadcrumbs';
+import { ClientLogoMark } from '@/components/ClientLogoMark';
 import { EDITORIAL_EASE, ImageCurtain, Reveal } from '@/components/MotionPrimitives';
 import {
   CLIENT_CATEGORIES,
@@ -94,39 +95,9 @@ export const ClientsPage: React.FC = () => {
     };
   }, [selectedClient]);
 
-  const renderBrandLockup = (client: ClientProfile, light = false) => {
-    if (client.logoUrl) {
-      return (
-        <img
-          src={client.logoUrl}
-          alt={`${client.name} official logo`}
-          className="h-9 max-w-[160px] object-contain"
-        />
-      );
-    }
-    return (
-      <div className="flex flex-col leading-none">
-        <span
-          className={`font-display text-[17px] font-bold tracking-[0.04em] ${
-            light ? 'text-white' : 'text-[#1C1613]'
-          }`}
-        >
-          {client.name
-            .replace(/ Private Limited| Pvt\.? Ltd\.?| Company Ltd\.?| Ltd\.?| Co\. \(India\) Ltd\.?/gi, '')
-            .trim()}
-        </span>
-        {client.brandNote && (
-          <span
-            className={`mt-1 font-tech text-[10px] uppercase tracking-[0.12em] ${
-              light ? 'text-[#C59B6D]' : 'text-[#A85D2B]'
-            }`}
-          >
-            {client.brandNote}
-          </span>
-        )}
-      </div>
-    );
-  };
+  const renderBrandLockup = (client: ClientProfile, light = false) => (
+    <ClientLogoMark client={client} light={light} />
+  );
 
   return (
     <>

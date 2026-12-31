@@ -75,7 +75,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Automotive & Mobility',
     sector: 'Automotive & Industrial Lubricants',
     location: 'Chennai',
-    image: '/assets/images/products/battery-boxes.jpg',
+    image: '/assets/images/clients/veedol-lubricants.jpg',
     description:
       'Established lubricant manufacturer supplying automotive engine oils and industrial fluids nationwide.',
     packagingContext:
@@ -135,7 +135,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Pharmaceuticals & Healthcare',
     sector: 'Herbal & Traditional Medicines',
     location: 'Tamil Nadu',
-    image: '/assets/images/clients/ayurveda-herbal.jpg',
+    image: '/assets/images/clients/tampcol.jpg',
     description:
       'Tamil Nadu Medicinal Plant Farms and Herbal Medicine Corporation specialising in traditional healthcare products.',
     packagingContext:
@@ -149,7 +149,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Pharmaceuticals & Healthcare',
     sector: 'Siddha & Ayurvedic Healthcare',
     location: 'India',
-    image: '/assets/images/clients/ayurveda-herbal.jpg',
+    image: '/assets/images/clients/skm-siddha.jpg',
     description:
       'Traditional Siddha and Ayurvedic medicine producer delivering natural formulations across clinics and consumer channels.',
     packagingContext:
@@ -163,7 +163,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Consumer & Apparel',
     sector: 'Apparel & Cotton Textiles',
     location: 'Tirupur',
-    image: '/assets/images/products/paper-carry-bags.jpg',
+    image: '/assets/images/clients/ramraj-textiles.jpg',
     description:
       'Leading South Indian cotton apparel and textile brand recognised for heritage garments and retail presence.',
     packagingContext:
@@ -177,7 +177,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Food & Beverages',
     sector: 'Spices, Masalas & Packaged Foods',
     location: 'Chennai',
-    image: '/assets/images/products/printed-duplex.jpg',
+    image: '/assets/images/clients/aachi-spices.jpg',
     description:
       'Major Indian spice and packaged food brand serving retail households and international food markets.',
     packagingContext:
@@ -205,7 +205,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Food & Beverages',
     sector: 'Food Ingredients & Exports',
     location: 'India',
-    image: '/assets/images/products/corrugated-5ply.jpg',
+    image: '/assets/images/products/printed-duplex.jpg',
     description:
       'Specialised food ingredient manufacturer supplying domestic and global commercial food processors.',
     packagingContext:
@@ -219,7 +219,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Food & Beverages',
     sector: 'Preserved & Packaged Food Products',
     location: 'India',
-    image: '/assets/images/products/printed-duplex.jpg',
+    image: '/assets/images/products/paper-carry-bags.jpg',
     description:
       'Packaged food manufacturer delivering culinary ingredients and preserved foods across retail and foodservice.',
     packagingContext:
@@ -233,7 +233,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Food & Beverages',
     sector: 'Freeze-Dried & Dehydrated Foods',
     location: 'India',
-    image: '/assets/images/products/bulk-containers.jpg',
+    image: '/assets/images/products/e-flute-macro.jpg',
     description:
       'Manufacturer and exporter of freeze-dried, air-dried, and specialty food products.',
     packagingContext:
@@ -247,7 +247,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Food & Beverages',
     sector: 'Individually Quick Frozen Foods',
     location: 'India',
-    image: '/assets/images/products/ice-cream-boxes.jpg',
+    image: '/assets/images/clients/iqf-foods.jpg',
     description:
       'Frozen food processor supplying Individually Quick Frozen vegetables and food products.',
     packagingContext:
@@ -261,7 +261,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Dairy & Agro',
     sector: 'Agro & Poultry Operations',
     location: 'India',
-    image: '/assets/images/products/corrugated-5ply.jpg',
+    image: '/assets/images/about/factory-exterior.jpg',
     description:
       'Established poultry and agro-business operation serving regional food supply chains.',
     packagingContext:
@@ -289,7 +289,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Industrial & Plastics',
     sector: 'Precision Rings & Engineering',
     location: 'Mysore',
-    image: '/assets/images/home/hero-facility.jpg',
+    image: '/assets/images/products/air-bubble.jpg',
     description:
       'Specialised precision engineering manufacturer supplying rings and machined components from Mysore.',
     packagingContext:
@@ -317,7 +317,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Industrial & Plastics',
     sector: 'Industrial Plastics',
     location: 'Jigani Ind. Area, Bengaluru',
-    image: '/assets/images/products/bulk-containers.jpg',
+    image: '/assets/images/products/battery-boxes.jpg',
     description:
       'Industrial plastics manufacturing operation located in the Jigani Industrial Area near Bengaluru.',
     packagingContext:
@@ -331,7 +331,7 @@ export const CLIENT_PROFILES: ClientProfile[] = [
     category: 'Consumer & Apparel',
     sector: 'Infant Apparel & Consumer Goods',
     location: 'Hosur',
-    image: '/assets/images/products/paper-carry-bags.jpg',
+    image: '/assets/images/manufacturing/offset-press.jpg',
     description:
       'Hosur-based baby wear and infant apparel manufacturer serving domestic and export retail markets.',
     packagingContext:
