@@ -445,33 +445,60 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
-      {/* SECTION 9: CLIENTS */}
-      <section className="border-t border-[#E5DDD3] bg-white py-20 lg:py-24">
+      {/* SECTION 9: RICH CLIENTS SHOWCASE */}
+      <section className="cad-grid-dark bg-[#1C1613] py-20 text-white lg:py-28">
         <div className="editorial-container">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <p className="type-label text-[#A85D2B]">08 // Customer References</p>
-              <h2 className="type-section mt-3 text-[#1C1613]">
-                Relationships Built Through Industry.
+              <p className="type-label flex items-center gap-3 text-[#C59B6D]">
+                <span className="h-px w-8 bg-[#C59B6D]" />
+                08 // {CLIENTS.length} Corporate References
+              </p>
+              <h2 className="type-section mt-3 text-white">
+                Trusted by Industry Leaders.
               </h2>
             </div>
-            <Link to="/clients" className="link-copper">
-              View client directory
+            <Link to="/clients" className="btn-outline-light">
+              Explore All {CLIENTS.length} Clients
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-10 grid grid-cols-1 gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
-            {CLIENTS.map((c) => (
-              <div key={c.id} className="border-b border-[#E5DDD3] py-5">
-                <p className="font-tech text-[11px] text-[#A85D2B]">{c.monogram}</p>
-                <p className="mt-1.5 font-display text-[17px] font-semibold text-[#1C1613]">
-                  {c.name}
-                </p>
-                <p className="mt-0.5 text-[14px] text-[#5A534D]">
-                  {c.brandNote ? `${c.brandNote} · ` : ''}
-                  {c.location}
-                </p>
+
+          {/* 6 Featured Flagship Plaques */}
+          <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {CLIENTS.slice(0, 6).map((c) => (
+              <div
+                key={c.id}
+                className="group relative flex flex-col justify-between rounded-[4px] border border-white/15 bg-white/5 p-7 transition-all duration-300 hover:border-[#C59B6D] hover:bg-white/10"
+              >
+                <div className="flex items-start justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-[3px] border border-[#C59B6D]/50 bg-[#A85D2B]/20 font-display text-[18px] font-bold text-[#C59B6D]">
+                    {c.monogram}
+                  </span>
+                  <span className="font-tech text-[11px] uppercase tracking-[0.1em] text-white/50">
+                    {c.location}
+                  </span>
+                </div>
+                <div className="mt-8">
+                  <p className="font-display text-[22px] font-semibold leading-snug text-white">
+                    {c.name}
+                  </p>
+                  <p className="mt-1.5 text-[14px] text-[#C59B6D]">{c.sector}</p>
+                </div>
               </div>
+            ))}
+          </div>
+
+          {/* Compact Flowing Ticker of Additional Partners */}
+          <div className="mt-10 flex flex-wrap gap-2.5 border-t border-white/15 pt-8">
+            {CLIENTS.slice(6).map((c) => (
+              <Link
+                key={c.id}
+                to="/clients"
+                className="rounded-[3px] border border-white/15 bg-white/5 px-4 py-2 text-[13.5px] font-medium text-white/85 transition-colors hover:border-[#C59B6D] hover:text-white"
+              >
+                {c.name}
+              </Link>
             ))}
           </div>
         </div>

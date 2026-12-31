@@ -14,7 +14,7 @@ import { EDITORIAL_EASE } from './MotionPrimitives';
  * Every route whose top hero section uses a dark Espresso background (#1C1613).
  * Prevents dark-text-on-dark-background bugs completely!
  */
-const DARK_TOP_ROUTES = ['/', '/industries'];
+const DARK_TOP_ROUTES = ['/', '/industries', '/clients'];
 
 export const Header: React.FC = () => {
   const { pathname } = useLocation();
