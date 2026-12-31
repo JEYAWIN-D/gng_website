@@ -21,6 +21,21 @@ if (!fs.existsSync(ENQUIRIES_FILE)) {
 
 const ALLOWED_EXTENSIONS = new Set(['.pdf', '.png', '.jpg', '.jpeg', '.webp', '.docx', '.xlsx']);
 const MAX_BODY_BYTES = 8 * 1024 * 1024; // 8 MB JSON payload limit
+const RATE_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
+const RATE_MAX_REQUESTS = 8;
+const ipHits = new Map();
+
+function isRateLimited(ip) {
+  const now = Date.now();
+  const timestamps = (ipHits.get(ip) || []).filter((ts) => now - ts < RATE_WINDOW_MS);
+  if (timestamps.length >= RATE_MAX_REQUESTS) {
+    ipHits.set(ip, timestamps);
+    return true;
+  }
+  timestamps.push(now);
+  ipHits.set(ip, timestamps);
+  return false;
+}
 
 function readEnquiries() {
   try {
@@ -40,6 +55,8 @@ function sendJson(res, status, data) {
     'Content-Type': 'application/json; charset=utf-8',
     'X-Content-Type-Options': 'nosniff',
     'X-Frame-Options': 'DENY',
+    'Referrer-Policy': 'strict-origin-when-cross-origin',
+    'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
     'Access-Control-Allow-Origin': process.env.ALLOWED_ORIGIN || '*',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization, X-Admin-Key',
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
@@ -100,6 +117,18 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === 'POST' && url.pathname === '/api/enquiries') {
+    const clientIp =
+      String(req.headers['x-forwarded-for'] || '').split(',')[0].trim() ||
+      req.socket.remoteAddress ||
+      'unknown';
+    if (isRateLimited(clientIp)) {
+      sendJson(res, 429, {
+        success: false,
+        error: 'Too many requests. Please wait a few minutes before submitting again.',
+      });
+      return;
+    }
+
     try {
       const body = await parseBody(req);
 
@@ -128,6 +157,11 @@ const server = http.createServer(async (req, res) => {
 
       if (!validateEmail(email)) {
         sendJson(res, 400, { success: false, error: 'Please enter a valid email address.' });
+        return;
+      }
+
+      if (mobileNumber.replace(/\D/g, '').length < 10) {
+        sendJson(res, 400, { success: false, error: 'Please enter a valid 10-digit mobile number.' });
         return;
       }
 
